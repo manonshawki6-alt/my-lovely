@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(#efcde4,#d4bcd4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+    padding: 25px 10px;
+}
+
+.card {
+    width: 350px;
+    min-height: 520px;
+    background: #f5e5c7;
+    border: 7px double #a8793d;
+    border-radius: 15px;
+    text-align: center;
+    padding: 25px 20px;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 0 30px #e4c18a55;
+}
+
+.ribbon {
+    font-size: 55px;
+}
+
+.year {
+    font-size: 42px;
+    color: #91612d;
+    font-weight: bold;
+}
+
+.heart {
+    font-size: 75px;
+    animation: swing 2s infinite alternate;
+}
+
+@keyframes swing {
+    from {transform: rotate(-12deg);}
+    to {transform: rotate(12deg);}
+}
+
+h1 {
+    color: #801d22;
+    font-size: 32px;
+    font-style: italic;
+    margin: 10px 0;
+}
+
+p {
+    color: #75552e;
+    font-size: 16px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 30px;
+    border: 1px solid #b28a56;
+    background: #fff9ed;
+    text-align: center;
+    font-size: 16px;
+    margin-top: 20px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    border: 2px solid #e7b75b;
+    border-radius: 30px;
+    background: #850d16;
+    color: white;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #b52a32;
+}
+
+.decoration {
+    position: fixed;
+    z-index: 1;
+    font-size: 65px;
+}
+
+.tree {
+    right: 5px;
+    bottom: 20px;
+}
+
+.snowman {
+    left: 5px;
+    bottom: 20px;
+}
+
+.gift1 {
+    left: 10px;
+    bottom: 5px;
+    font-size: 45px;
+}
+
+.gift2 {
+    right: 15px;
+    bottom: 5px;
+    font-size: 45px;
+}
+
+.snow {
+    position: fixed;
+    top: -20px;
+    color: white;
+    z-index: 5;
+    pointer-events: none;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) translateX(40px);
+        opacity: 0;
+    }
+}
+
+#error {
+    color: #a00000;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="decoration tree">🎄</div>
+<div class="decoration snowman">☃️</div>
+<div class="decoration gift1">🎁</div>
+<div class="decoration gift2">🎁</div>
+
+<div class="card">
+
+    <div class="ribbon">🎀</div>
+
+    <div class="year">2027</div>
+
+    <div class="heart">❤️</div>
+
+    <h1>Happy New Year</h1>
+    
+
+    <p>May your wishes come true ❤️</p>
+
+    <input
+    type="password"
+    id="password"
+    placeholder="🔒 Enter Password">
+
+    <button onclick="unlock()">
+    🔒 Unlock
+    </button>
+
+    <div id="error"></div>
+
+</div>
+
+<script>
+
+function unlock() {
+
+    let pass =
+    document.getElementById("password").value;
+
+    if(pass === "2027") {
+
+        window.location.href = "t.html";
+
+    } else {
+
+        document.getElementById("error").innerText =
+        "Wrong Password! Try Again ❤️";
+
+    }
+}
+
+function createSnow() {
+
+    let snow = document.createElement("div");
+
+    snow.className = "snow";
+    snow.innerHTML = "❄";
+
+    snow.style.left = Math.random()*100 + "vw";
+
+    snow.style.fontSize =
+    (10 + Math.random()*20) + "px";
+
+    snow.style.animationDuration =
+    (4 + Math.random()*5) + "s";
+
+    document.body.appendChild(snow);
+
+    setTimeout(() => {
+        snow.remove();
+    }, 10000);
+}
+
+setInterval(createSnow, 150);
+
+</script>
+
+</body>
+</html>
